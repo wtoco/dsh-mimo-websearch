@@ -1,0 +1,16 @@
+# Install the MiMo search provider and select it for ctx.web.search.
+# A patch replaces a row's whole config, so `web` restates searchProvider.
+
+- id: web
+  config:
+    searchProvider: mimo
+
+- insert:
+    - id: web-search-mimo
+      name: dsh-web-search-mimo
+      config:
+        apiKeyEnv: MIMO_API_KEY
+        baseURL: https://api.xiaomimimo.com/v1
+        model: mimo-v2.5
+        maxKeyword: 3
+        limit: 8

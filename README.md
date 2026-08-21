@@ -1,6 +1,14 @@
-# dsh-mimo-websearch
+# dsh-mimo-websearch / dsh-web-search-mimo
 
-DeepSeek Harness 动态 Cordis 插件：用 **Xiaomi MiMo** 替换默认的 DeepSeek `web_search`。
+DeepSeek Harness **profile 插件**：用 **Xiaomi MiMo** 替换默认的 DeepSeek `web_search`。重启后仍在，会出现在 **设置 → 插件**。
+
+安装到当前 web profile：
+
+```powershell
+dsh plugin --profile web add "D:\dsh-wrokspace\dsh-mimo-websearch"
+```
+
+然后重启 `dsh web`。在 **设置 → 插件 → MiMo web search**（或侧栏 **MiMo Search**）填入 API key。
 
 默认 `web_search` 会打 DeepSeek Anthropic Messages API（`deepseek-v4-flash` + `web_search_20250305`），需要 `DEEPSEEK_API_KEY`。本插件改为调用 MiMo 的 OpenAI Chat Completions，并带上官方 `web_search` 工具：
 
